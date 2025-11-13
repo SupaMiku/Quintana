@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Arrivals | National Bookstore</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <h1 class="logo">National <span>Book Store</span></h1>
+      <div class="search">
+        <input type="text" placeholder="Search our catalog...">
+        <button>🔍</button>
+      </div>
+      <div class="icons">
+        <span>👤</span>
+        <span>♥</span>
+        <a id="cart-icon" href="{{ url_for('cart') }}" style="text-decoration:none;">🛒</a>
+      </div>
+    </div>
+    <nav>
+      <a href="/newarrivals" class="active">New Arrivals</a>
+      <a href="/">Home</a>
+      <a href="/manga">Manga</a>
+      <a href="/login">Sign in</a>
+    </nav>
+  </header>
+
+n  <main>
+    <h2>New Arrivals</h2>
+    <div class="book-grid">
+      <div class="book">
+  <img src="{{ url_for('static', filename='midnight.jpg') }}" alt="The Midnight Library">
+        <h3>The Midnight Library</h3>
+        <p>₱799.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="The Midnight Library">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='fourthwing.jpeg') }}" alt="Fourth Wing">
+        <h3>Fourth Wing</h3>
+        <p>₱899.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Fourth Wing">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='housemaid.jpg') }}" alt="The Housemaid">
+        <h3>The Housemaid</h3>
+        <p>₱750.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="The Housemaid">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='ironflame.jpg') }}" alt="Iron Flame">
+        <h3>Iron Flame</h3>
+        <p>₱999.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Iron Flame">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 National Bookstore | For school project use only</p>
+  </footer>
+</body>
+</html>

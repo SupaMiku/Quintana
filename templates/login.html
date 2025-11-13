@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | National Bookstore</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+  <div class="login-container">
+    <p class="breadcrumb">Home &gt; Log in to your account</p>
+
+    <h2>LOG IN TO YOUR ACCOUNT</h2>
+
+    {% if error %}
+      <p class="error" style="color: #d32f2f; text-align:left;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <label>Email</label>
+  <input type="email" name="email" placeholder="Email" required>
+
+  <label>Password</label>
+  <input type="password" name="password" placeholder="Password" required>
+
+  <a href="#" class="forgot">Forgot your password?</a>
+
+      <button type="submit">SIGN IN</button>
+    </form>
+
+    <hr>
+
+    <p class="signup">No account? <a href="{{ url_for('register') }}">Create one here</a></p>
+  </div>
+</body>
+</html>

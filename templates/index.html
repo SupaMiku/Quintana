@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Bookstore</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <h1 class="logo">National <span>Book Store</span></h1>
+      <div class="search">
+        <input type="text" placeholder="Search our catalog...">
+        <button>🔍</button>
+      </div>
+      <div class="icons">
+        <span>👤</span>
+        <span>♥</span>
+        <!-- 🛒 ICON GOES TO CART PAGE -->
+        <span id="cart-icon" style="cursor:pointer;">🛒</span>
+      </div>
+    </div>
+    <nav>
+      <a href="/newarrivals">New Arrivals</a>
+      <a href="/">Home</a>
+      <a href="/manga">Manga</a>
+      <a href="/login">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Featured Books</h2>
+    <div class="book-grid">
+      <div class="book">
+  <img src="{{ url_for('static', filename='programming languages.jpg') }}" alt="Programming Languages">
+        <h3>Programming Languages: Principles and Practice</h3>
+        <p>₱9,995.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Programming Languages">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='general pyschology.jpg') }}" alt="General Psychology">
+        <h3>General Psychology by Aparna Raghvan</h3>
+        <p>₱9,995.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="General Psychology by Aparna Raghvan">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='community health nursing.jpg') }}" alt="Community Health Nursing">
+        <h3>Community Health Nursing</h3>
+        <p>₱9,995.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Community Health Nursing">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='principles of marketing.jpg') }}" alt="Principles of Marketing">
+        <h3>Principles of Marketing</h3>
+        <p>₱9,995.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Principles of Marketing">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div class="book">
+  <img src="{{ url_for('static', filename='knowledge management.jpg') }}" alt="Knowledge Management">
+        <h3>Knowledge Management</h3>
+        <p>₱9,995.00</p>
+        <form method="POST" action="{{ url_for('add_to_cart_by_title') }}">
+          <input type="hidden" name="title" value="Knowledge Management">
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 National Bookstore | For school project use only</p>
+  <script>
+    // When 🛒 icon is clicked → go to cart page
+    document.getElementById("cart-icon").addEventListener("click", () => {
+      window.location.href = "/cart";
+    });
+  </script>
+    }
+  </script>
+</body>
+</html>
